@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="HolaMundo.Pages.HomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:HolaMundo.Models"
+    Loaded="Page_Loaded" Unloaded="Page_Unloaded">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Padding="28" MaxWidth="1280" HorizontalAlignment="Stretch">
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup>
+                    <VisualState x:Name="Wide">
+                        <VisualState.StateTriggers>
+                            <AdaptiveTrigger MinWindowWidth="1000" />
+                        </VisualState.StateTriggers>
+                        <VisualState.Setters>
+                            <Setter Target="AppearanceCard.(Grid.ColumnSpan)" Value="1" />
+                            <Setter Target="MetricsCard.(Grid.ColumnSpan)" Value="1" />
+                            <Setter Target="MetricsCard.(Grid.Column)" Value="1" />
+                            <Setter Target="MetricsCard.(Grid.Row)" Value="0" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <StackPanel Spacing="20">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="WINUI 3  /  DESKTOP SHOWCASE" CharacterSpacing="100"
+                               Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                    <TextBlock Text="Hello World, upgraded" Style="{StaticResource TitleLargeTextBlockStyle}" TextWrapping="Wrap" />
+                    <TextBlock Text="Explore Windows desktop controls, materials, and native windowing with WinUI 3 on .NET 10 and Windows App SDK 2.6.4."
+                               Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap" />
+                </StackPanel>
+
+                <Grid ColumnSpacing="14" RowSpacing="14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Border x:Name="AppearanceCard" Grid.ColumnSpan="2" Style="{StaticResource ShowcaseCardStyle}">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="Appearance" Style="{StaticResource SubtitleTextBlockStyle}" />
+                            <ComboBox x:Name="ThemeSelector" Header="Theme" HorizontalAlignment="Stretch"
+                                      SelectionChanged="Theme_SelectionChanged" />
+                            <ComboBox x:Name="BackdropSelector" Header="System backdrop" HorizontalAlignment="Stretch"
+                                      SelectionChanged="Backdrop_SelectionChanged" />
+                        </StackPanel>
+                    </Border>
+                    <Border x:Name="MetricsCard" Grid.Row="1" Grid.ColumnSpan="2" Style="{StaticResource ShowcaseCardStyle}">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="Window Metrics" Style="{StaticResource SubtitleTextBlockStyle}" />
+                            <Grid ColumnSpacing="16" RowSpacing="14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="Window size" Style="{StaticResource CaptionTextBlockStyle}" />
+                                    <TextBlock x:Name="WindowSize" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Display scale" Style="{StaticResource CaptionTextBlockStyle}" />
+                                    <TextBlock x:Name="ScaleValue" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                </StackPanel>
+                                <StackPanel Grid.Row="1">
+                                    <TextBlock Text="Effective theme" Style="{StaticResource CaptionTextBlockStyle}" />
+                                    <TextBlock x:Name="ThemeValue" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                </StackPanel>
+                                <StackPanel Grid.Row="1" Grid.Column="1">
+                                    <TextBlock Text="Active backdrop" Style="{StaticResource CaptionTextBlockStyle}" />
+                                    <TextBlock x:Name="BackdropValue" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Explore Capabilities" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <ItemsRepeater x:Name="ExploreCards">
+                        <ItemsRepeater.Layout>
+                            <UniformGridLayout MinItemWidth="220" MinColumnSpacing="12" MinRowSpacing="12" ItemsStretch="Fill" />
+                        </ItemsRepeater.Layout>
+                        <ItemsRepeater.ItemTemplate>
+                            <DataTemplate x:DataType="models:ShowcaseSection">
+                                <Button HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Padding="16"
+                                        HorizontalContentAlignment="Left" VerticalContentAlignment="Top"
+                                        Tag="{x:Bind}" Click="Explore_Click" AutomationProperties.Name="{x:Bind Title}">
+                                    <StackPanel Spacing="6">
+                                        <FontIcon Glyph="{x:Bind Glyph}" HorizontalAlignment="Left"
+                                                  Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                        <TextBlock Text="{x:Bind Title}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                        <TextBlock Text="{x:Bind Description}" TextWrapping="Wrap"
+                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    </StackPanel>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

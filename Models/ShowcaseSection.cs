@@ -1,0 +1,19 @@
+namespace HolaMundo.Models;
+
+public sealed record ShowcaseSection(string Key, string Title, string Description, string Glyph, string Keywords)
+{
+    public static IReadOnlyList<ShowcaseSection> Catalog { get; } =
+    [
+        new("home", "Home", "Tune the appearance and explore the showcase.", "\uE80F", "theme backdrop mica acrylic metrics"),
+        new("buttons", "Buttons & Actions", "Try different ways to trigger an action.", "\uE768", "command click toggle split repeat"),
+        new("layouts", "Layouts & Panels", "Arrange controls and see how they adapt.", "\uE8A9", "grid stack wrap split view expander border scroll"),
+        new("inputs", "Inputs & Forms", "Build a form with live input and selection.", "\uE70F", "text slider date time checkbox radio picker"),
+        new("menus", "Menus, Dialogs & Feedback", "Open menus, confirm choices, and show progress.", "\uE8BD", "command bar flyout teaching tip info badge progress"),
+        new("collections", "Collections & Tabs", "Browse lists, explore trees, and organize tabs.", "\uE8FD", "list grid tree breadcrumb selector pips"),
+        new("desktop", "Desktop & Windowing", "Work with native windows and file pickers.", "\uE7F4", "presenter resize full screen compact overlay file folder")
+    ];
+
+    public bool Matches(string query) =>
+        Title.Contains(query, StringComparison.CurrentCultureIgnoreCase) ||
+        Keywords.Contains(query, StringComparison.CurrentCultureIgnoreCase);
+}
