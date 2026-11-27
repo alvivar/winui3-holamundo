@@ -1,5 +1,4 @@
 using HolaMundo.Models;
-using HolaMundo.Pages;
 using Microsoft.UI;
 using Microsoft.UI.Composition.SystemBackdrops;
 using Microsoft.UI.Windowing;
@@ -20,6 +19,10 @@ public sealed partial class MainWindow : Window
     public BackdropKind ActiveBackdrop { get; private set; }
     public event EventHandler? AppearanceChanged;
 
+    private readonly List<Window> _secondaryWindows = [];
+    public int SecondaryWindowCount => _secondaryWindows.Count;
+    public event EventHandler? SecondaryWindowsChanged;
+
     public MainWindow()
     {
         Current = this;
@@ -27,7 +30,8 @@ public sealed partial class MainWindow : Window
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
         AppWindow.Resize(new SizeInt32(1180, 780));
-        AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "AppIcon.ico"));
+        SetAppIcon(this);
+        Closed += (_, _) => CloseSecondaryWindows();
         Root.ActualThemeChanged += (_, _) => UpdateCaptionTheme();
         UpdateCaptionTheme();
         SetBackdrop(IsBackdropSupported(BackdropKind.Mica) ? BackdropKind.Mica :
@@ -75,19 +79,73 @@ public sealed partial class MainWindow : Window
         _ => kind.ToString()
     };
 
+    private static SystemBackdrop? CreateBackdrop(BackdropKind kind) => kind switch
+    {
+        BackdropKind.Mica => new MicaBackdrop(),
+        BackdropKind.MicaAlt => new MicaBackdrop { Kind = MicaKind.BaseAlt },
+        BackdropKind.DesktopAcrylic => new DesktopAcrylicBackdrop(),
+        BackdropKind.Solid => null,
+        _ => throw new ArgumentOutOfRangeException(nameof(kind))
+    };
+
     public void SetBackdrop(BackdropKind kind)
     {
-        SystemBackdrop = kind switch
-        {
-            BackdropKind.Mica => new MicaBackdrop(),
-            BackdropKind.MicaAlt => new MicaBackdrop { Kind = MicaKind.BaseAlt },
-            BackdropKind.DesktopAcrylic => new DesktopAcrylicBackdrop(),
-            BackdropKind.Solid => null,
-            _ => throw new ArgumentOutOfRangeException(nameof(kind))
-        };
+        SystemBackdrop = CreateBackdrop(kind);
         SolidBackground.Visibility = kind == BackdropKind.Solid ? Visibility.Visible : Visibility.Collapsed;
         ActiveBackdrop = kind;
         AppearanceChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    private static void SetAppIcon(Window window) =>
+        window.AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "AppIcon.ico"));
+
+    public void OpenSecondaryWindow()
+    {
+        var close = new Button { Content = "Close this window" };
+        var panel = new StackPanel
+        {
+            Padding = new Thickness(20), Spacing = 12,
+            Children =
+            {
+                new TextBlock { Text = "Companion window", Style = (Style)Application.Current.Resources["SubtitleTextBlockStyle"] },
+                new TextBlock { Text = "This window follows the main window's appearance.", TextWrapping = TextWrapping.Wrap },
+                close
+            }
+        };
+        var window = new Window { Title = "HolaMundo — Companion", Content = panel };
+        SetAppIcon(window);
+        window.AppWindow.Resize(new SizeInt32(560, 360));
+
+        BackdropKind? applied = null;
+        void SyncAppearance(object? sender, EventArgs args)
+        {
+            panel.RequestedTheme = Theme;
+            panel.Background = ActiveBackdrop == BackdropKind.Solid ? SolidBackground.Background : null;
+            window.AppWindow.TitleBar.PreferredTheme = AppWindow.TitleBar.PreferredTheme;
+            if (applied != ActiveBackdrop)
+            {
+                window.SystemBackdrop = CreateBackdrop(ActiveBackdrop);
+                applied = ActiveBackdrop;
+            }
+        }
+
+        SyncAppearance(null, EventArgs.Empty);
+        AppearanceChanged += SyncAppearance;
+        close.Click += (_, _) => window.Close();
+        window.Closed += (_, _) =>
+        {
+            AppearanceChanged -= SyncAppearance;
+            _secondaryWindows.Remove(window);
+            SecondaryWindowsChanged?.Invoke(this, EventArgs.Empty);
+        };
+        _secondaryWindows.Add(window);
+        window.Activate();
+        SecondaryWindowsChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    public void CloseSecondaryWindows()
+    {
+        foreach (var window in _secondaryWindows.ToArray()) window.Close();
     }
 
     public void Navigate(ShowcaseSection section)
@@ -100,19 +158,7 @@ public sealed partial class MainWindow : Window
     private void Navigation_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
     {
         if (args.SelectedItem is NavigationViewItem { Tag: ShowcaseSection section })
-        {
-            var page = section.Key switch
-            {
-                "home" => typeof(HomePage),
-                "buttons" => typeof(ButtonsPage),
-                "layouts" => typeof(LayoutsPage),
-                "inputs" => typeof(InputsPage),
-                "menus" => typeof(MenusDialogsPage),
-                "collections" => typeof(CollectionsPage),
-                _ => typeof(PlaceholderPage)
-            };
-            PageFrame.Navigate(page, section);
-        }
+            PageFrame.Navigate(section.PageType, section);
     }
 
     private void Search_TextChanged(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs args)

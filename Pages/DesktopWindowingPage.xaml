@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="HolaMundo.Pages.DesktopWindowingPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Loaded="Page_Loaded" Unloaded="Page_Unloaded">
+    <Grid RowSpacing="6" MaxWidth="1000">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Button x:Name="ReturnButton" Content="Use Overlapped" Margin="8,4,0,0" Click="Overlapped_Click"
+                ToolTipService.ToolTip="Return to the regular desktop window (Esc)">
+            <Button.KeyboardAccelerators>
+                <KeyboardAccelerator Key="Escape" />
+            </Button.KeyboardAccelerators>
+        </Button>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="16" Padding="20,8,20,20">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Desktop &amp; Windowing" Style="{StaticResource TitleTextBlockStyle}" TextWrapping="Wrap" />
+                    <TextBlock Text="Explore native presenters, arrange this window, and open system pickers." TextWrapping="Wrap" />
+                </StackPanel>
+                <Border Style="{StaticResource ShowcaseCardStyle}">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Window presenters" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBlock Text="Try picture-in-picture or full screen. Use Overlapped or press Esc to return." TextWrapping="Wrap" />
+                        <Button Content="Compact overlay" Click="CompactOverlay_Click" />
+                        <Button Content="Full screen" Click="FullScreen_Click" />
+                        <TextBlock x:Name="PresenterMetric" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock x:Name="BoundsMetric" TextWrapping="Wrap" />
+                        <TextBlock x:Name="WorkAreaMetric" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource ShowcaseCardStyle}">
+                    <StackPanel x:Name="SizingControls" Spacing="10">
+                        <TextBlock Text="Size &amp; position" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBlock Text="Presets use pixels and stay within the current monitor's work area. These controls apply to overlapped windows." TextWrapping="Wrap" />
+                        <Button Content="Compact · 900 × 640" Click="CompactSize_Click" />
+                        <Button Content="Default · 1180 × 780" Click="DefaultSize_Click" />
+                        <Button Content="Wide · 1360 × 840" Click="WideSize_Click" />
+                        <Button Content="Center on screen" Click="Center_Click" />
+                        <ToggleSwitch x:Name="TopSwitch" Header="Always on top" OnContent="Pinned" OffContent="Not pinned" Toggled="TopSwitch_Toggled" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource ShowcaseCardStyle}">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Multiple windows" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBlock Text="Open a companion that follows the main theme and backdrop. Closing the main window closes all companions." TextWrapping="Wrap" />
+                        <Button Content="Open secondary window" Click="OpenWindow_Click" />
+                        <Button x:Name="CloseAll" Content="Close all secondary windows" Click="CloseAll_Click" />
+                        <TextBlock x:Name="WindowCount" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource ShowcaseCardStyle}">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Native pickers" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBlock Text="Choose a file to see its size or a folder to see its path. Nothing is changed." TextWrapping="Wrap" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button x:Name="PickFile" Content="Pick file…" Click="PickFile_Click" />
+                            <Button x:Name="PickFolder" Content="Pick folder…" Click="PickFolder_Click" />
+                        </StackPanel>
+                        <TextBlock x:Name="PickerResult" Text="No selection yet." TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>
