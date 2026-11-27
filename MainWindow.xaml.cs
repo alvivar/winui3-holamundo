@@ -108,6 +108,7 @@ public sealed partial class MainWindow : Window
                 "layouts" => typeof(LayoutsPage),
                 "inputs" => typeof(InputsPage),
                 "menus" => typeof(MenusDialogsPage),
+                "collections" => typeof(CollectionsPage),
                 _ => typeof(PlaceholderPage)
             };
             PageFrame.Navigate(page, section);

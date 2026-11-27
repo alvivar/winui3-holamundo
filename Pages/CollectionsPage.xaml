@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="HolaMundo.Pages.CollectionsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:pages="using:HolaMundo.Pages">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="16" Padding="24" MaxWidth="1000">
+            <StackPanel Spacing="4">
+                <TextBlock Text="Collections &amp; Tabs" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="Organize a release workspace: prioritize tasks, browse assets, and open documents." TextWrapping="Wrap" />
+            </StackPanel>
+
+            <Border Style="{StaticResource ShowcaseCardStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Release queue" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock Text="Drag tasks to reorder them. To move a task with the buttons, select just one." TextWrapping="Wrap" />
+                    <ComboBox x:Name="ModePicker" Header="Selection mode" />
+                    <ListView x:Name="QueueList" AutomationProperties.Name="Release tasks" CanDragItems="True" CanReorderItems="True" AllowDrop="True"
+                              SelectionChanged="Queue_SelectionChanged" DragItemsCompleted="Queue_DragItemsCompleted" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="MoveUp" Content="Move up" Click="MoveUp_Click" />
+                        <Button x:Name="MoveDown" Content="Move down" Click="MoveDown_Click" />
+                    </StackPanel>
+                    <TextBlock x:Name="QueueSummary" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource ShowcaseCardStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Asset library" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <SelectorBar x:Name="FilterBar" AutomationProperties.Name="Asset categories">
+                        <SelectorBarItem Text="All" />
+                        <SelectorBarItem Text="Art" />
+                        <SelectorBarItem Text="Docs" />
+                        <SelectorBarItem Text="Code" />
+                    </SelectorBar>
+                    <GridView x:Name="AssetGrid" AutomationProperties.Name="Release assets" SelectionMode="Single" SelectionChanged="AssetGrid_SelectionChanged">
+                        <GridView.ItemTemplate>
+                            <DataTemplate x:DataType="pages:LibraryAsset">
+                                <Border Style="{StaticResource ShowcaseCardStyle}" Width="148" Padding="12" Margin="2">
+                                    <StackPanel Spacing="6">
+                                        <FontIcon Glyph="{x:Bind Glyph}" HorizontalAlignment="Left" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                        <TextBlock Text="{x:Bind Title}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                        <TextBlock Text="{x:Bind Category}" Style="{StaticResource CaptionTextBlockStyle}" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </GridView.ItemTemplate>
+                    </GridView>
+                    <TextBlock x:Name="AssetSummary" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource ShowcaseCardStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Workspace explorer" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock Text="Select a file or folder. Choose an earlier path segment to return to that folder." TextWrapping="Wrap" />
+                    <BreadcrumbBar x:Name="PathBar" AutomationProperties.Name="Selected path" ItemClicked="PathBar_ItemClicked">
+                        <BreadcrumbBar.ItemTemplate>
+                            <DataTemplate>
+                                <BreadcrumbBarItem Content="{Binding Content}" />
+                            </DataTemplate>
+                        </BreadcrumbBar.ItemTemplate>
+                    </BreadcrumbBar>
+                    <TreeView x:Name="Explorer" SelectionMode="Single" CanDragItems="False" CanReorderItems="False"
+                              AutomationProperties.Name="Workspace files" SelectionChanged="Explorer_SelectionChanged" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource ShowcaseCardStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Document tabs" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TabView x:Name="Documents" TabWidthMode="SizeToContent" IsAddTabButtonVisible="True"
+                             AddTabButtonClick="Documents_AddTabButtonClick" TabCloseRequested="Documents_TabCloseRequested" />
+                    <TextBlock x:Name="EmptyTabs" Text="No documents open. Select + to open a new one." Visibility="Collapsed" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource ShowcaseCardStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Workspace field guide" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <Border Style="{StaticResource ShowcaseCardStyle}">
+                        <StackPanel Spacing="6">
+                            <TextBlock x:Name="PageIndicator" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                            <TextBlock x:Name="TipTitle" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <TextBlock x:Name="TipBody" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                    <PipsPager x:Name="TipPager" PreviousButtonVisibility="Visible" NextButtonVisibility="Visible" HorizontalAlignment="Center" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
