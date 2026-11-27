@@ -100,7 +100,15 @@ public sealed partial class MainWindow : Window
     private void Navigation_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
     {
         if (args.SelectedItem is NavigationViewItem { Tag: ShowcaseSection section })
-            PageFrame.Navigate(section.Key == "home" ? typeof(HomePage) : typeof(PlaceholderPage), section);
+        {
+            var page = section.Key switch
+            {
+                "home" => typeof(HomePage),
+                "buttons" => typeof(ButtonsPage),
+                _ => typeof(PlaceholderPage)
+            };
+            PageFrame.Navigate(page, section);
+        }
     }
 
     private void Search_TextChanged(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs args)

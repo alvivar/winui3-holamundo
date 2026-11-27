@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="HolaMundo.Pages.ButtonsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Padding="28,18" RowSpacing="12" MaxWidth="1000">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Border Style="{StaticResource ShowcaseCardStyle}" Padding="16,10">
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="ActionCount" Text="Actions: 0" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <TextBlock x:Name="LatestAction" Text="Ready for your first action." TextWrapping="Wrap" />
+                </StackPanel>
+                <Button Grid.Column="1" Content="Reset" AutomationProperties.Name="Reset action history" Click="Reset_Click" />
+            </Grid>
+        </Border>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="16" Padding="0,0,10,8">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Buttons &amp; Actions" Style="{StaticResource TitleTextBlockStyle}" TextWrapping="Wrap" />
+                    <TextBlock Text="Try a command, format a note, and see how each choice changes its state." TextWrapping="Wrap" />
+                </StackPanel>
+                <Border Style="{StaticResource ShowcaseCardStyle}">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Push &amp; action buttons" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Content="Ping" Click="Ping_Click" />
+                            <Button Content="Confirm" Style="{StaticResource AccentButtonStyle}" Click="Confirm_Click" />
+                            <Button Content="Unavailable" IsEnabled="False" />
+                        </StackPanel>
+                        <HyperlinkButton Content="Return to Home" Click="Home_Click" />
+                        <TextBlock Text="Hold either button to keep the counter moving." TextWrapping="Wrap" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <RepeatButton x:Name="Decrease" Content="Hold −" Click="Repeat_Click" />
+                            <RepeatButton Content="Hold +" Click="Repeat_Click" />
+                            <TextBlock x:Name="CounterValue" Text="0" VerticalAlignment="Center" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource ShowcaseCardStyle}">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Quick format" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBlock Text="Style your note, apply a template, or simulate an export." TextWrapping="Wrap" />
+                        <Border Style="{StaticResource ShowcaseCardStyle}" Padding="16">
+                            <TextBlock x:Name="Preview" Text="A fresh page for your ideas." TextWrapping="Wrap" />
+                        </Border>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <ToggleButton x:Name="Bold" Content="Bold" Click="Format_Click" />
+                            <ToggleButton x:Name="Italic" Content="Italic" Click="Format_Click" />
+                            <DropDownButton Content="Export">
+                                <DropDownButton.Flyout>
+                                    <MenuFlyout Opened="Export_Opened">
+                                        <MenuFlyoutItem Text="PDF" Click="Export_Click" />
+                                        <MenuFlyoutItem Text="Markdown" Click="Export_Click" />
+                                        <MenuFlyoutItem Text="Plain Text" Click="Export_Click" />
+                                    </MenuFlyout>
+                                </DropDownButton.Flyout>
+                            </DropDownButton>
+                        </StackPanel>
+                        <SplitButton x:Name="TemplateButton" Content="Apply meeting note" Click="ApplyTemplate_Click">
+                            <SplitButton.Flyout>
+                                <MenuFlyout Opened="Templates_Opened">
+                                    <MenuFlyoutItem Text="Meeting note" Click="Template_Click" />
+                                    <MenuFlyoutItem Text="Release note" Click="Template_Click" />
+                                </MenuFlyout>
+                            </SplitButton.Flyout>
+                        </SplitButton>
+                        <ToggleSplitButton x:Name="ListMarker" Content="Bullet marker" IsCheckedChanged="ListMarker_Changed">
+                            <ToggleSplitButton.Flyout>
+                                <MenuFlyout Opened="Markers_Opened">
+                                    <MenuFlyoutItem Text="Bullet marker" Tag="• " Click="Marker_Click" />
+                                    <MenuFlyoutItem Text="Number marker" Tag="1. " Click="Marker_Click" />
+                                </MenuFlyout>
+                            </ToggleSplitButton.Flyout>
+                        </ToggleSplitButton>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource ShowcaseCardStyle}">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Selection &amp; preferences" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
+                        <TextBlock Text="Note attachments" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <CheckBox x:Name="SelectAll" Content="Select all options" IsThreeState="True"
+                                  Checked="Parent_Changed" Unchecked="Parent_Changed" Indeterminate="Parent_Changed" />
+                        <StackPanel x:Name="Options" Margin="24,0,0,0">
+                            <CheckBox Content="Agenda" Checked="Option_Changed" Unchecked="Option_Changed" />
+                            <CheckBox Content="Slides" Checked="Option_Changed" Unchecked="Option_Changed" />
+                            <CheckBox Content="Transcript" Checked="Option_Changed" Unchecked="Option_Changed" />
+                        </StackPanel>
+                        <RadioButtons x:Name="Cadence" Header="Reminder cadence" MaxColumns="3" SelectionChanged="Cadence_Changed">
+                            <x:String>Daily</x:String>
+                            <x:String>Weekly</x:String>
+                            <x:String>Never</x:String>
+                        </RadioButtons>
+                        <ToggleSwitch Header="Reminder sounds" OnContent="Audible" OffContent="Silent" Toggled="Sound_Toggled" />
+                        <ToggleSwitch Header="Desktop notices" OnContent="Shown" OffContent="Hidden" Toggled="Notices_Toggled" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>
