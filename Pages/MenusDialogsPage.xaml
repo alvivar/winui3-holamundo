@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="HolaMundo.Pages.MenusDialogsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Padding="24,16" RowSpacing="12" MaxWidth="1000">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState x:Name="NormalProgress" />
+                <VisualState x:Name="PausedProgress">
+                    <VisualState.Setters>
+                        <Setter Target="ProgressWheel.Foreground" Value="{ThemeResource SystemFillColorCautionBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="ErrorProgress">
+                    <VisualState.Setters>
+                        <Setter Target="ProgressWheel.Foreground" Value="{ThemeResource SystemFillColorCriticalBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Border Style="{StaticResource ShowcaseCardStyle}" Padding="16,8">
+            <StackPanel>
+                <TextBlock Text="COMMAND STATUS" Style="{StaticResource CaptionTextBlockStyle}" />
+                <TextBlock x:Name="Status" Text="Ready to review a draft." TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="16" Padding="0,0,10,8">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Menus, Dialogs &amp; Feedback" Style="{StaticResource TitleTextBlockStyle}" TextWrapping="Wrap" />
+                    <TextBlock Text="Review a draft using desktop commands, overlays, and live notifications. Changes stay on this page." TextWrapping="Wrap" />
+                </StackPanel>
+                <Border Style="{StaticResource ShowcaseCardStyle}">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Command surfaces" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <MenuBar>
+                            <MenuBarItem Title="File">
+                                <MenuFlyoutItem Text="New draft" Click="New_Click">
+                                    <MenuFlyoutItem.KeyboardAccelerators>
+                                        <KeyboardAccelerator Key="N" Modifiers="Control" />
+                                    </MenuFlyoutItem.KeyboardAccelerators>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutItem Text="Save checkpoint" Click="Save_Click">
+                                    <MenuFlyoutItem.KeyboardAccelerators>
+                                        <KeyboardAccelerator Key="S" Modifiers="Control" />
+                                    </MenuFlyoutItem.KeyboardAccelerators>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutSeparator />
+                                <MenuFlyoutSubItem Text="Use template">
+                                    <MenuFlyoutItem Text="Meeting notes" Click="Template_Click" />
+                                    <MenuFlyoutItem Text="Release notes" Click="Template_Click" />
+                                </MenuFlyoutSubItem>
+                            </MenuBarItem>
+                            <MenuBarItem Title="Edit">
+                                <MenuFlyoutItem Text="Restore checkpoint" Click="Restore_Click" />
+                                <MenuFlyoutItem Text="Add timestamp" Click="Stamp_Click" />
+                            </MenuBarItem>
+                            <MenuBarItem Title="View">
+                                <ToggleMenuFlyoutItem Text="Show guidance" IsChecked="True" Click="Guidance_Click" />
+                            </MenuBarItem>
+                        </MenuBar>
+                        <CommandBar DefaultLabelPosition="Right" Background="Transparent" HorizontalContentAlignment="Left">
+                            <AppBarButton Icon="Add" Label="New" ToolTipService.ToolTip="Start a blank draft (Ctrl+N)" Click="New_Click" />
+                            <AppBarButton Icon="Save" Label="Save" ToolTipService.ToolTip="Save a local checkpoint (Ctrl+S)" Click="Save_Click" />
+                            <AppBarSeparator />
+                            <AppBarToggleButton x:Name="PinDraft" Icon="Pin" Label="Pin" ToolTipService.ToolTip="Pin this draft for review" Click="Pin_Click" />
+                            <CommandBar.SecondaryCommands>
+                                <AppBarButton Label="Restore checkpoint" Click="Restore_Click" />
+                            </CommandBar.SecondaryCommands>
+                        </CommandBar>
+                        <TextBlock x:Name="Guidance" Text="Select the draft for quick commands, or right-click for its context menu." TextWrapping="Wrap" />
+                        <Button x:Name="DraftTarget" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="14"
+                                AutomationProperties.Name="Draft actions" ToolTipService.ToolTip="Open quick commands; right-click for the context menu">
+                            <StackPanel Spacing="4">
+                                <TextBlock x:Name="DraftHeading" Text="Review draft" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <TextBlock x:Name="DraftNote" Text="Ready for your first review note." TextWrapping="Wrap" />
+                            </StackPanel>
+                            <Button.ContextFlyout>
+                                <MenuFlyout>
+                                    <MenuFlyoutItem Text="Add timestamp" Click="Stamp_Click" />
+                                    <MenuFlyoutItem Text="Clear note" Click="ClearNote_Click" />
+                                </MenuFlyout>
+                            </Button.ContextFlyout>
+                            <Button.Flyout>
+                                <CommandBarFlyout>
+                                    <AppBarButton Icon="Clock" Label="Timestamp" ToolTipService.ToolTip="Add the current time" Click="Stamp_Click" />
+                                    <AppBarButton Icon="Clear" Label="Clear" ToolTipService.ToolTip="Clear the review note" Click="ClearNote_Click" />
+                                    <CommandBarFlyout.SecondaryCommands>
+                                        <AppBarButton Label="Restore checkpoint" Click="Restore_Click" />
+                                    </CommandBarFlyout.SecondaryCommands>
+                                </CommandBarFlyout>
+                            </Button.Flyout>
+                        </Button>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource ShowcaseCardStyle}">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Dialogs, flyouts &amp; teaching tips" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
+                        <Button Content="Review decision" Click="Review_Click" />
+                        <Button Content="Write a note">
+                            <Button.Flyout>
+                                <Flyout x:Name="NoteFlyout">
+                                    <StackPanel Width="220" Spacing="10">
+                                        <TextBox x:Name="NoteEditor" Header="Quick review note" PlaceholderText="What needs attention?" MaxLength="160" />
+                                        <Button Content="Apply note" Click="ApplyNote_Click" />
+                                    </StackPanel>
+                                </Flyout>
+                            </Button.Flyout>
+                        </Button>
+                        <Button x:Name="TipAnchor" Content="Show review tip" Click="Tip_Click" />
+                        <TeachingTip x:Name="ReviewTip" Target="{x:Bind TipAnchor}" IsLightDismissEnabled="True"
+                                     Title="Keep a checkpoint" Subtitle="Save a checkpoint before editing, then restore it from the Edit menu."
+                                     ActionButtonContent="Save checkpoint" ActionButtonClick="TipSave_Click" CloseButtonContent="Close" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource ShowcaseCardStyle}">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Notifications, badges &amp; progress" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
+                        <ComboBox x:Name="SeverityPicker" Header="Notification severity" />
+                        <InfoBar x:Name="Notice" Title="Review notification" Message="The draft is ready for review." IsOpen="True">
+                            <InfoBar.ActionButton>
+                                <Button Content="Acknowledge" Click="Acknowledge_Click" />
+                            </InfoBar.ActionButton>
+                        </InfoBar>
+                        <Button Content="Reopen notification" Click="Reopen_Click" />
+                        <TextBlock Text="Review inbox" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Grid Width="44" Height="40" AutomationProperties.Name="Unread reviews">
+                                <FontIcon Glyph="&#xE715;" FontSize="24" />
+                                <InfoBadge x:Name="UnreadBadge" Value="3" VerticalAlignment="Top" HorizontalAlignment="Right" />
+                            </Grid>
+                            <Button x:Name="SubtractBadge" Content="−" AutomationProperties.Name="Remove one unread review" Click="SubtractBadge_Click" />
+                            <Button Content="+" AutomationProperties.Name="Add one unread review" Click="AddBadge_Click" />
+                            <Button Content="Clear" AutomationProperties.Name="Clear unread reviews" Click="ClearBadge_Click" />
+                        </StackPanel>
+                        <ComboBox x:Name="ProgressMode" Header="Review progress mode" />
+                        <Slider x:Name="ProgressAmount" Header="Completion (%)" Maximum="100" Value="40" />
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <ProgressRing x:Name="ProgressWheel" IsIndeterminate="False" AutomationProperties.Name="Review progress ring" />
+                            <StackPanel Grid.Column="1" Spacing="6" VerticalAlignment="Center">
+                                <TextBlock x:Name="ProgressLabel" />
+                                <ProgressBar x:Name="ProgressLine" AutomationProperties.Name="Review progress bar" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>
