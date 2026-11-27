@@ -11,13 +11,14 @@
         </Grid.RowDefinitions>
         <Border x:Name="SolidBackground" Grid.RowSpan="2"
                 Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" />
-        <TitleBar x:Name="AppTitleBar" Title="{x:Bind Title}">
+        <TitleBar x:Name="AppTitleBar" Title="{x:Bind Title}" IsPaneToggleButtonVisible="True"
+                  PaneToggleRequested="TitleBar_PaneToggleRequested">
             <TitleBar.IconSource>
                 <FontIconSource Glyph="&#xE7F4;" />
             </TitleBar.IconSource>
         </TitleBar>
         <NavigationView x:Name="Navigation" Grid.Row="1"
-                        PaneDisplayMode="Auto" IsSettingsVisible="False"
+                        PaneDisplayMode="Auto" IsPaneToggleButtonVisible="False" IsSettingsVisible="False"
                         IsBackButtonVisible="Collapsed" IsTitleBarAutoPaddingEnabled="False"
                         SelectionChanged="Navigation_SelectionChanged">
             <NavigationView.AutoSuggestBox>

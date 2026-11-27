@@ -3,17 +3,17 @@
     x:Class="HolaMundo.Pages.InputsPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Grid Padding="20" RowSpacing="12" MaxWidth="1120">
+    <Grid RowSpacing="12">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <StackPanel Spacing="2">
+        <StackPanel Spacing="2" Margin="28,20,28,0">
             <TextBlock Text="Inputs &amp; Forms" Style="{StaticResource TitleTextBlockStyle}" />
             <TextBlock Text="Build a workshop card. Your draft stays on this page." TextWrapping="Wrap" />
         </StackPanel>
-        <ScrollViewer x:Name="BodyScroller" Grid.Row="1" VerticalScrollBarVisibility="Auto" SizeChanged="Body_SizeChanged">
-            <Grid x:Name="Workspace" RowSpacing="12">
+        <ScrollViewer x:Name="BodyScroller" Grid.Row="1" VerticalScrollBarVisibility="Auto" SizeChanged="Body_SizeChanged" ViewChanged="Body_ViewChanged">
+            <Grid x:Name="Workspace" Margin="28,0,28,28" RowSpacing="12">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition x:Name="PreviewColumn" Width="0" />
@@ -22,7 +22,10 @@
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <Border x:Name="PreviewCard" Style="{StaticResource ShowcaseCardStyle}" Padding="16" VerticalAlignment="Top">
+                <Border x:Name="PreviewCard" Style="{StaticResource ShowcaseCardStyle}" Padding="16" VerticalAlignment="Top" SizeChanged="Preview_SizeChanged">
+                    <Border.RenderTransform>
+                        <TranslateTransform x:Name="PreviewOffset" />
+                    </Border.RenderTransform>
                     <StackPanel Spacing="10">
                         <TextBlock Text="LIVE PREVIEW" Style="{StaticResource CaptionTextBlockStyle}" CharacterSpacing="100" />
                         <Border x:Name="AccentBanner" Height="10" CornerRadius="4" />
@@ -38,42 +41,40 @@
                         <TextBlock x:Name="AccentHex" Style="{StaticResource CaptionTextBlockStyle}" />
                     </StackPanel>
                 </Border>
-                <ScrollViewer x:Name="FormScroller" Grid.Row="1" VerticalAlignment="Top" VerticalScrollBarVisibility="Disabled">
-                    <StackPanel Spacing="12">
-                        <Border Style="{StaticResource ShowcaseCardStyle}" Padding="16">
-                            <StackPanel Spacing="12">
-                                <TextBlock Text="Workshop details" Style="{StaticResource SubtitleTextBlockStyle}" />
-                                <TextBox x:Name="WorkshopTitle" Header="Title" PlaceholderText="Name your workshop" />
-                                <AutoSuggestBox x:Name="City" Header="Location" PlaceholderText="Type a city or choose a suggestion" QueryIcon="Find"
-                                                TextChanged="City_TextChanged" SuggestionChosen="City_SuggestionChosen" QuerySubmitted="City_QuerySubmitted" />
-                                <ComboBox x:Name="Track" Header="Track" HorizontalAlignment="Stretch">
-                                    <x:String>Design</x:String>
-                                    <x:String>Development</x:String>
-                                    <x:String>Research</x:String>
-                                </ComboBox>
-                                <PasswordBox x:Name="AccessCode" Header="Access code (optional)" PlaceholderText="Leave blank for open access" PasswordRevealMode="Peek" />
-                            </StackPanel>
-                        </Border>
-                        <Border Style="{StaticResource ShowcaseCardStyle}" Padding="16">
-                            <StackPanel Spacing="12">
-                                <TextBlock Text="Schedule &amp; registration" Style="{StaticResource SubtitleTextBlockStyle}" />
-                                <CalendarDatePicker x:Name="WorkshopDate" Header="Workshop date" HorizontalAlignment="Stretch" />
-                                <TimePicker x:Name="StartTime" Header="Start time" MinuteIncrement="5" HorizontalAlignment="Left" />
-                                <NumberBox x:Name="Fee" Header="Registration fee (USD, 0–250)" Minimum="0" Maximum="250" SmallChange="1" SpinButtonPlacementMode="Inline" PlaceholderText="To be decided" />
-                                <Slider x:Name="Duration" Header="Duration (minutes)" Minimum="15" Maximum="180" StepFrequency="15" />
-                                <RatingControl x:Name="Difficulty" Caption="Difficulty" AutomationProperties.Name="Workshop difficulty" IsClearEnabled="True" />
-                            </StackPanel>
-                        </Border>
-                        <Border Style="{StaticResource ShowcaseCardStyle}" Padding="16">
-                            <StackPanel Spacing="12">
-                                <TextBlock Text="Banner color" Style="{StaticResource SubtitleTextBlockStyle}" />
-                                <ColorPicker x:Name="BannerPicker" IsAlphaEnabled="False" IsColorPreviewVisible="False"
-                                             IsColorChannelTextInputVisible="False" IsHexInputVisible="True" IsMoreButtonVisible="False" />
-                                <Button Content="Reset workshop" Click="Reset_Click" />
-                            </StackPanel>
-                        </Border>
-                    </StackPanel>
-                </ScrollViewer>
+                <StackPanel x:Name="FormFields" Grid.Row="1" Spacing="12">
+                    <Border Style="{StaticResource ShowcaseCardStyle}" Padding="16">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="Workshop details" Style="{StaticResource SubtitleTextBlockStyle}" />
+                            <TextBox x:Name="WorkshopTitle" Header="Title" PlaceholderText="Name your workshop" />
+                            <AutoSuggestBox x:Name="City" Header="Location" PlaceholderText="Type a city or choose a suggestion" QueryIcon="Find"
+                                            TextChanged="City_TextChanged" SuggestionChosen="City_SuggestionChosen" QuerySubmitted="City_QuerySubmitted" />
+                            <ComboBox x:Name="Track" Header="Track" HorizontalAlignment="Stretch">
+                                <x:String>Design</x:String>
+                                <x:String>Development</x:String>
+                                <x:String>Research</x:String>
+                            </ComboBox>
+                            <PasswordBox x:Name="AccessCode" Header="Access code (optional)" PlaceholderText="Leave blank for open access" PasswordRevealMode="Peek" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource ShowcaseCardStyle}" Padding="16">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="Schedule &amp; registration" Style="{StaticResource SubtitleTextBlockStyle}" />
+                            <CalendarDatePicker x:Name="WorkshopDate" Header="Workshop date" HorizontalAlignment="Stretch" />
+                            <TimePicker x:Name="StartTime" Header="Start time" MinuteIncrement="5" HorizontalAlignment="Left" />
+                            <NumberBox x:Name="Fee" Header="Registration fee (USD, 0–250)" Minimum="0" Maximum="250" SmallChange="1" SpinButtonPlacementMode="Inline" PlaceholderText="To be decided" />
+                            <Slider x:Name="Duration" Header="Duration (minutes)" Minimum="15" Maximum="180" StepFrequency="15" />
+                            <RatingControl x:Name="Difficulty" Caption="Difficulty" AutomationProperties.Name="Workshop difficulty" IsClearEnabled="True" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource ShowcaseCardStyle}" Padding="16">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="Banner color" Style="{StaticResource SubtitleTextBlockStyle}" />
+                            <ColorPicker x:Name="BannerPicker" IsAlphaEnabled="False" IsColorPreviewVisible="False"
+                                         IsColorChannelTextInputVisible="False" IsHexInputVisible="True" IsMoreButtonVisible="False" />
+                            <Button Content="Reset workshop" Click="Reset_Click" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
             </Grid>
         </ScrollViewer>
     </Grid>

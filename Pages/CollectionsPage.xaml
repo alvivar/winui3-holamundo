@@ -4,8 +4,8 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:pages="using:HolaMundo.Pages">
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Spacing="16" Padding="24" MaxWidth="1000">
+    <ScrollViewer HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="16" Padding="28" HorizontalAlignment="Stretch">
             <StackPanel Spacing="4">
                 <TextBlock Text="Collections &amp; Tabs" Style="{StaticResource TitleTextBlockStyle}" />
                 <TextBlock Text="Organize a release workspace: prioritize tasks, browse assets, and open documents." TextWrapping="Wrap" />

@@ -6,7 +6,7 @@
     xmlns:models="using:HolaMundo.Models"
     Loaded="Page_Loaded" Unloaded="Page_Unloaded">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <Grid Padding="28" MaxWidth="1280" HorizontalAlignment="Stretch">
+        <Grid Padding="28" HorizontalAlignment="Stretch">
             <VisualStateManager.VisualStateGroups>
                 <VisualStateGroup>
                     <VisualState x:Name="Wide">

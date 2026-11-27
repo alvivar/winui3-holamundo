@@ -28,15 +28,23 @@ public sealed partial class InputsPage : Page
 
     private void Body_SizeChanged(object sender, SizeChangedEventArgs e)
     {
-        bool wide = e.NewSize.Width >= 560;
-        Workspace.ColumnSpacing = wide ? 12 : 0;
+        bool wide = e.NewSize.Width >= 600;
         Workspace.RowSpacing = wide ? 0 : 12;
+        Workspace.ColumnSpacing = wide ? 12 : 0;
         PreviewColumn.Width = new GridLength(wide ? 0.82 : 0, GridUnitType.Star);
         Grid.SetColumn(PreviewCard, wide ? 1 : 0);
-        Grid.SetRow(FormScroller, wide ? 0 : 1);
-        // Scroll just the form beside the preview, or the whole stack when narrow.
-        FormScroller.MaxHeight = wide ? e.NewSize.Height : double.PositiveInfinity;
-        FormScroller.VerticalScrollBarVisibility = wide ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled;
+        Grid.SetRow(FormFields, wide ? 0 : 1);
+        PositionPreview();
+    }
+
+    private void Body_ViewChanged(object sender, ScrollViewerViewChangedEventArgs e) => PositionPreview();
+    private void Preview_SizeChanged(object sender, SizeChangedEventArgs e) => PositionPreview();
+
+    private void PositionPreview()
+    {
+        // Keep the preview in view beside the form. A tall preview scrolls until its bottom is visible.
+        double overflow = Math.Max(0, PreviewCard.ActualHeight - BodyScroller.ViewportHeight);
+        PreviewOffset.Y = Grid.GetColumn(PreviewCard) == 1 ? Math.Max(0, BodyScroller.VerticalOffset - overflow) : 0;
     }
 
     private void Reset_Click(object sender, RoutedEventArgs e) => RestoreDefaults();

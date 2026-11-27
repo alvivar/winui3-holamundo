@@ -15,7 +15,7 @@
         </Style>
     </Page.Resources>
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Spacing="16" Padding="28" MaxWidth="1000">
+        <StackPanel Spacing="16" Padding="28" HorizontalAlignment="Stretch">
             <StackPanel Spacing="4">
                 <TextBlock Text="Layouts &amp; Panels" Style="{StaticResource TitleTextBlockStyle}" TextWrapping="Wrap" />
                 <TextBlock Text="Move the same tiles between panels, then explore the containers that frame a desktop workspace." TextWrapping="Wrap" />

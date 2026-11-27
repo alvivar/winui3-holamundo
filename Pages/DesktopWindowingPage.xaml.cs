@@ -44,7 +44,11 @@ public sealed partial class DesktopWindowingPage : Page
         BoundsMetric.Text = $"Window: {size.Width} × {size.Height} px at ({point.X}, {point.Y})";
         WorkAreaMetric.Text = $"Monitor work area: {area.Width} × {area.Height} px at ({area.X}, {area.Y})";
         var overlapped = _appWindow.Presenter as OverlappedPresenter;
-        ReturnButton.IsEnabled = overlapped == null;
+        ReturnButton.Visibility = overlapped == null ? Visibility.Visible : Visibility.Collapsed;
+        OverlappedButton.IsEnabled = overlapped == null;
+        CompactButton.IsEnabled = _appWindow.Presenter.Kind != AppWindowPresenterKind.CompactOverlay;
+        FullScreenButton.IsEnabled = _appWindow.Presenter.Kind != AppWindowPresenterKind.FullScreen;
+        TopSwitch.IsEnabled = overlapped != null;
         foreach (var control in SizingControls.Children.OfType<Control>()) control.IsEnabled = overlapped != null;
         TopSwitch.IsOn = overlapped?.IsAlwaysOnTop ?? false;
     }

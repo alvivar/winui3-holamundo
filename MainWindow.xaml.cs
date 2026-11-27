@@ -155,6 +155,8 @@ public sealed partial class MainWindow : Window
             Navigation.IsPaneOpen = false;
     }
 
+    private void TitleBar_PaneToggleRequested(TitleBar sender, object args) => Navigation.IsPaneOpen = !Navigation.IsPaneOpen;
+
     private void Navigation_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
     {
         if (args.SelectedItem is NavigationViewItem { Tag: ShowcaseSection section })
