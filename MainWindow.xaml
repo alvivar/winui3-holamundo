@@ -23,14 +23,8 @@
                         SelectionChanged="Navigation_SelectionChanged">
             <NavigationView.AutoSuggestBox>
                 <AutoSuggestBox PlaceholderText="Search sections" QueryIcon="Find"
-                                AutomationProperties.Name="Search sections" TextMemberPath="Title"
-                                TextChanged="Search_TextChanged" QuerySubmitted="Search_QuerySubmitted">
-                    <AutoSuggestBox.ItemTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding Title}" />
-                        </DataTemplate>
-                    </AutoSuggestBox.ItemTemplate>
-                </AutoSuggestBox>
+                                AutomationProperties.Name="Search sections" TextMemberPath="Title" DisplayMemberPath="Title"
+                                TextChanged="Search_TextChanged" QuerySubmitted="Search_QuerySubmitted" />
             </NavigationView.AutoSuggestBox>
             <Frame x:Name="PageFrame" IsNavigationStackEnabled="False" />
         </NavigationView>

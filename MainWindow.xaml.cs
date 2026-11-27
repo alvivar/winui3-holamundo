@@ -160,7 +160,7 @@ public sealed partial class MainWindow : Window
     private void Navigation_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
     {
         if (args.SelectedItem is NavigationViewItem { Tag: ShowcaseSection section })
-            PageFrame.Navigate(section.PageType, section);
+            PageFrame.Navigate(section.PageType);
     }
 
     private void Search_TextChanged(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs args)

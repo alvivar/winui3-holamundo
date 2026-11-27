@@ -32,7 +32,7 @@
                     <StackPanel Spacing="10">
                         <TextBlock Text="Window presenters" Style="{StaticResource SubtitleTextBlockStyle}" />
                         <TextBlock Text="Try picture-in-picture or full screen. Choose Overlapped or press Esc to return." TextWrapping="Wrap" />
-                        <VariableSizedWrapGrid Orientation="Horizontal" ItemWidth="142">
+                        <VariableSizedWrapGrid Orientation="Horizontal" ItemWidth="160">
                             <Button x:Name="OverlappedButton" Content="Overlapped" Style="{StaticResource ActionButtonStyle}" Click="Overlapped_Click" />
                             <Button x:Name="CompactButton" Content="Compact overlay" Style="{StaticResource ActionButtonStyle}" Click="CompactOverlay_Click" />
                             <Button x:Name="FullScreenButton" Content="Full screen" Style="{StaticResource ActionButtonStyle}" Click="FullScreen_Click" />

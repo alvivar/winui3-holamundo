@@ -34,11 +34,8 @@ public sealed partial class ButtonsPage : Page
     private void Ping_Click(object sender, RoutedEventArgs e) => Record("Ping received.");
     private void Confirm_Click(object sender, RoutedEventArgs e) => Record("Action confirmed.");
 
-    private void Home_Click(object sender, RoutedEventArgs e)
-    {
-        Record("Opening Home.");
-        MainWindow.Current.Navigate(ShowcaseSection.Catalog.Single(s => s.Key == "home"));
-    }
+    private void Home_Click(object sender, RoutedEventArgs e) =>
+        MainWindow.Current.Navigate(ShowcaseSection.Catalog.Single(s => s.PageType == typeof(HomePage)));
 
     private void Repeat_Click(object sender, RoutedEventArgs e)
     {

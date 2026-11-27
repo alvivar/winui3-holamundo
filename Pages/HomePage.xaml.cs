@@ -14,7 +14,7 @@ public sealed partial class HomePage : Page
     public HomePage()
     {
         InitializeComponent();
-        ExploreCards.ItemsSource = ShowcaseSection.Catalog.Where(s => s.Key != "home").ToArray();
+        ExploreCards.ItemsSource = ShowcaseSection.Catalog.Where(s => s.PageType != typeof(HomePage)).ToArray();
         foreach (var theme in Enum.GetValues<ElementTheme>())
             ThemeSelector.Items.Add(new ComboBoxItem { Content = theme == ElementTheme.Default ? "System" : theme.ToString(), Tag = theme });
         foreach (var kind in Enum.GetValues<BackdropKind>())

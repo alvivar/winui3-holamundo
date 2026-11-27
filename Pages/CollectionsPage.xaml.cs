@@ -36,11 +36,17 @@ public sealed partial class CollectionsPage : Page
     {
         InitializeComponent();
 
-        ModePicker.ItemsSource = new[] { "Single", "Multiple", "Extended", "None" };
+        ListViewSelectionMode[] modes =
+        [
+            ListViewSelectionMode.Single, ListViewSelectionMode.Multiple,
+            ListViewSelectionMode.Extended, ListViewSelectionMode.None
+        ];
+        foreach (var mode in modes)
+            ModePicker.Items.Add(new ComboBoxItem { Content = mode.ToString(), Tag = mode });
         ModePicker.SelectedIndex = 0;
         ModePicker.SelectionChanged += (_, _) =>
         {
-            QueueList.SelectionMode = Enum.Parse<ListViewSelectionMode>((string)ModePicker.SelectedItem);
+            QueueList.SelectionMode = (ListViewSelectionMode)((ComboBoxItem)ModePicker.SelectedItem).Tag;
             UpdateQueue();
         };
         QueueList.ItemsSource = _tasks;

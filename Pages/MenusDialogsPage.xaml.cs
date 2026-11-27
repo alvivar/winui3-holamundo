@@ -12,8 +12,10 @@ public sealed partial class MenusDialogsPage : Page
         InitializeComponent();
         _checkpoint = DraftNote.Text;
 
-        SeverityPicker.ItemsSource = Enum.GetNames<InfoBarSeverity>();
-        SeverityPicker.SelectedItem = nameof(InfoBarSeverity.Informational);
+        SeverityPicker.SelectedValuePath = nameof(ComboBoxItem.Tag);
+        foreach (var severity in Enum.GetValues<InfoBarSeverity>())
+            SeverityPicker.Items.Add(new ComboBoxItem { Content = severity.ToString(), Tag = severity });
+        SeverityPicker.SelectedValue = InfoBarSeverity.Informational;
         SeverityPicker.SelectionChanged += (_, _) => UpdateNotice();
 
         ProgressMode.ItemsSource = new[] { "Determinate", "Indeterminate", "Paused", "Error" };
@@ -117,7 +119,7 @@ public sealed partial class MenusDialogsPage : Page
 
     private void UpdateNotice()
     {
-        Notice.Severity = Enum.Parse<InfoBarSeverity>((string)SeverityPicker.SelectedItem);
+        Notice.Severity = (InfoBarSeverity)SeverityPicker.SelectedValue;
         Notice.Message = Notice.Severity switch
         {
             InfoBarSeverity.Success => "The draft passed review.",

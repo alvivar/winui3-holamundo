@@ -20,6 +20,7 @@ public sealed partial class InputsPage : Page
         Track.SelectionChanged += (_, _) => UpdatePreview();
         Fee.ValueChanged += (_, _) => UpdatePreview();
         Duration.ValueChanged += (_, _) => UpdatePreview();
+        // UI Automation can set Value without raising RatingControl.ValueChanged.
         Difficulty.RegisterPropertyChangedCallback(RatingControl.ValueProperty, (_, _) => UpdatePreview());
         WorkshopDate.DateChanged += (_, _) => UpdatePreview();
         StartTime.SelectedTimeChanged += (_, _) => UpdatePreview();
@@ -76,14 +77,8 @@ public sealed partial class InputsPage : Page
         UpdateLocation();
     }
 
-    private void City_SuggestionChosen(AutoSuggestBox sender, AutoSuggestBoxSuggestionChosenEventArgs args) =>
-        sender.Text = (string)args.SelectedItem;
-
-    private void City_QuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
-    {
+    private void City_QuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args) =>
         sender.Text = args.ChosenSuggestion as string ?? args.QueryText.Trim();
-        UpdateLocation();
-    }
 
     private void UpdateLocation() =>
         PreviewLocation.Text = string.IsNullOrWhiteSpace(City.Text) ? "Location to be announced" : City.Text.Trim();

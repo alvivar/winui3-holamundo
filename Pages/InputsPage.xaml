@@ -47,7 +47,7 @@
                             <TextBlock Text="Workshop details" Style="{StaticResource SubtitleTextBlockStyle}" />
                             <TextBox x:Name="WorkshopTitle" Header="Title" PlaceholderText="Name your workshop" />
                             <AutoSuggestBox x:Name="City" Header="Location" PlaceholderText="Type a city or choose a suggestion" QueryIcon="Find"
-                                            TextChanged="City_TextChanged" SuggestionChosen="City_SuggestionChosen" QuerySubmitted="City_QuerySubmitted" />
+                                            TextChanged="City_TextChanged" QuerySubmitted="City_QuerySubmitted" />
                             <ComboBox x:Name="Track" Header="Track" HorizontalAlignment="Stretch">
                                 <x:String>Design</x:String>
                                 <x:String>Development</x:String>

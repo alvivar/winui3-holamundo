@@ -101,7 +101,7 @@
                 <Border Style="{StaticResource ShowcaseCardStyle}">
                     <StackPanel Spacing="12">
                         <TextBlock Text="Dialogs, flyouts &amp; teaching tips" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
-                        <VariableSizedWrapGrid Orientation="Horizontal" ItemWidth="142">
+                        <VariableSizedWrapGrid Orientation="Horizontal" ItemWidth="160">
                             <Button Margin="0,0,8,8" HorizontalAlignment="Stretch" Content="Review decision" Click="Review_Click" />
                             <Button Margin="0,0,8,8" HorizontalAlignment="Stretch" Content="Write a note">
                                 <Button.Flyout>

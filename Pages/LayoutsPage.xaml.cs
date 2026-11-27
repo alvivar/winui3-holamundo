@@ -14,9 +14,11 @@ public sealed partial class LayoutsPage : Page
     {
         InitializeComponent();
         PanelPicker.ItemsSource = new[] { "StackPanel", "Grid", "RelativePanel", "VariableSizedWrapGrid", "Viewbox" };
-        AxisPicker.ItemsSource = new[] { "Horizontal", "Vertical" };
+        foreach (var axis in new[] { Orientation.Horizontal, Orientation.Vertical })
+            AxisPicker.Items.Add(new ComboBoxItem { Content = axis.ToString(), Tag = axis });
         AlignmentPicker.ItemsSource = new[] { "Start", "Center", "End" };
-        StretchPicker.ItemsSource = new[] { "Uniform", "UniformToFill", "Fill", "None" };
+        foreach (var stretch in new[] { Stretch.Uniform, Stretch.UniformToFill, Stretch.Fill, Stretch.None })
+            StretchPicker.Items.Add(new ComboBoxItem { Content = stretch.ToString(), Tag = stretch });
         foreach (var picker in new[] { PanelPicker, AxisPicker, AlignmentPicker, StretchPicker })
         {
             picker.SelectedIndex = 0;
@@ -26,9 +28,15 @@ public sealed partial class LayoutsPage : Page
             slider.ValueChanged += (_, _) => RefreshPlayground();
         RefreshPlayground();
 
-        SplitMode.ItemsSource = new[] { "Inline", "CompactInline", "Overlay", "CompactOverlay" };
+        SplitViewDisplayMode[] modes =
+        [
+            SplitViewDisplayMode.Inline, SplitViewDisplayMode.CompactInline,
+            SplitViewDisplayMode.Overlay, SplitViewDisplayMode.CompactOverlay
+        ];
+        foreach (var mode in modes)
+            SplitMode.Items.Add(new ComboBoxItem { Content = mode.ToString(), Tag = mode });
         SplitMode.SelectedIndex = 0;
-        SplitMode.SelectionChanged += (_, _) => SplitDemo.DisplayMode = Enum.Parse<SplitViewDisplayMode>((string)SplitMode.SelectedItem);
+        SplitMode.SelectionChanged += (_, _) => SplitDemo.DisplayMode = (SplitViewDisplayMode)((ComboBoxItem)SplitMode.SelectedItem).Tag;
         foreach (var slider in new[] { Radius, Stroke, InnerSpace })
             slider.ValueChanged += (_, _) => RefreshBorder();
         RefreshBorder();
@@ -62,8 +70,8 @@ public sealed partial class LayoutsPage : Page
         AddTile.IsEnabled = _tileCount < MaxTiles;
         RemoveTile.IsEnabled = _tileCount > 1;
 
-        var axis = Enum.Parse<Orientation>((string)AxisPicker.SelectedItem);
-        var stretch = Enum.Parse<Stretch>((string)StretchPicker.SelectedItem);
+        var axis = (Orientation)((ComboBoxItem)AxisPicker.SelectedItem).Tag;
+        var stretch = (Stretch)((ComboBoxItem)StretchPicker.SelectedItem).Tag;
         var tiles = Enumerable.Range(1, _tileCount).Select(i => Tile(i.ToString())).ToArray();
         Stage.Children.Clear();
         FrameworkElement panel;
@@ -242,10 +250,11 @@ public sealed partial class LayoutsPage : Page
         }
     }
 
-    private void ZoomOut_Click(object sender, RoutedEventArgs e) => Zoom(Math.Max(MapView.MinZoomFactor, MapView.ZoomFactor - 0.25f));
+    private void ZoomOut_Click(object sender, RoutedEventArgs e) => Zoom(MapView.ZoomFactor - 0.25f);
     private void ZoomReset_Click(object sender, RoutedEventArgs e) => Zoom(1);
-    private void ZoomIn_Click(object sender, RoutedEventArgs e) => Zoom(Math.Min(MapView.MaxZoomFactor, MapView.ZoomFactor + 0.25f));
-    private void Zoom(double factor) => MapView.ZoomTo((float)factor, null);
+    private void ZoomIn_Click(object sender, RoutedEventArgs e) => Zoom(MapView.ZoomFactor + 0.25f);
+    private void Zoom(float factor) =>
+        MapView.ZoomTo(Math.Clamp(factor, (float)MapView.MinZoomFactor, (float)MapView.MaxZoomFactor), null);
 
     private void MapView_ViewChanged(ScrollView sender, object args)
     {
